@@ -1,5 +1,5 @@
 [package]
-name = "thestandard-ingest"
+name = "mvvp-ingest"
 version = "0.1.0"
 edition = "2021"
 

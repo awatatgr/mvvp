@@ -1,6 +1,6 @@
-# THE STANDARD - Video Viewing App
+# MVVP - Video Viewing App
 
-The Standard の動画閲覧Webアプリ。マルチアングル同期再生プラットフォーム。
+MVVP の動画閲覧Webアプリ。マルチアングル同期再生プラットフォーム。
 
 ## Tech Stack
 - Frontend: React 19 + TypeScript + Vite 8 (SWC)
@@ -122,7 +122,7 @@ public/
 - Admin operations require `Authorization: Bearer <ADMIN_TOKEN>` header
 - ADMIN_TOKEN is set as Cloudflare Pages environment variable
 - Public GET /api/videos returns only `published` status videos
-- Frontend stores token in sessionStorage (`thestandard_admin_token`)
+- Frontend stores token in sessionStorage (`mvvp_admin_token`)
 
 ## KV Storage Structure
 - `video:{id}` — Individual video data (VideoData JSON)

@@ -51,7 +51,7 @@ for f in "$ACAM_DIR"/*.mov "$BCAM_DIR"/*.mov; do
 done
 
 echo ""
-echo "━━━ The Standard — Batch Encode ━━━"
+echo "━━━ MVVP — Batch Encode ━━━"
 echo "  入力: $FOOTAGE_DIR"
 echo "  合計: ${TOTAL}本"
 echo "  出力: 1080p H.264 MP4"

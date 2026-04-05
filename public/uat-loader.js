@@ -1,5 +1,5 @@
 /**
- * FirstLook UAT SDK — THE STANDARD
+ * FirstLook UAT SDK — MVVP
  * v0.8.0+: SDK handles tester selection, launcher, and session flow internally.
  * Just init() + activate() — no manual quest fetch needed.
  */

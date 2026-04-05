@@ -25,4 +25,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CF_API_TOKEN }}
           accountId: a4fb8f8c79983dcc18d8d04f53782f79
-          command: pages deploy dist --project-name thestandard --branch master
+          command: pages deploy dist --project-name mvvp --branch master

@@ -1,5 +1,5 @@
 /**
- * FirstLook UAT SDK — THE STANDARD
+ * FirstLook UAT SDK — MVVP
  * Loads SDK, fetches quests from Dashboard API, starts session.
  */
 (function () {

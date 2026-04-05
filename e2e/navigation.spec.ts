@@ -10,7 +10,7 @@ test.describe("ルーティング", () => {
   test("ホーム（/）にアクセスできる", async ({ page }) => {
     await setupViewer(page);
     await page.goto("/");
-    await expect(page.getByText("THE STANDARD")).toBeVisible();
+    await expect(page.getByText("MVVP")).toBeVisible();
   });
 
   test("動画詳細ページにアクセスできる", async ({ page }) => {
@@ -42,7 +42,7 @@ test.describe("ルーティング", () => {
     await setupViewer(page);
     await page.goto("/admin");
     // AdminLayout が表示される
-    await expect(page.getByText("THE STANDARD").first()).toBeVisible();
+    await expect(page.getByText("MVVP").first()).toBeVisible();
   });
 });
 
@@ -64,12 +64,12 @@ test.describe("ブラウザ履歴・ナビゲーション", () => {
     await page.waitForURL("/");
   });
 
-  test("ヘッダーのTHE STANDARDクリックでホームに戻る", async ({ page }) => {
+  test("ヘッダーのMVVPクリックでホームに戻る", async ({ page }) => {
     await setupViewer(page);
     await page.goto("/");
 
     await expect(
-      page.locator("header").getByText("THE STANDARD"),
+      page.locator("header").getByText("MVVP"),
     ).toBeVisible();
   });
 

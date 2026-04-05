@@ -51,12 +51,27 @@ impl Default for AppSettings {
 fn settings_path() -> PathBuf {
     dirs::config_dir()
         .unwrap_or_else(|| PathBuf::from("."))
-        .join("thestandard-ingest")
+        .join("mvvp-ingest")
         .join("settings.json")
 }
 
 pub fn load_settings() -> AppSettings {
     let path = settings_path();
+
+    // Migrate from old "thestandard-ingest" config dir if it exists
+    if !path.exists() {
+        let old_path = dirs::config_dir()
+            .unwrap_or_else(|| PathBuf::from("."))
+            .join("thestandard-ingest")
+            .join("settings.json");
+        if old_path.exists() {
+            if let Some(parent) = path.parent() {
+                let _ = std::fs::create_dir_all(parent);
+            }
+            let _ = std::fs::copy(&old_path, &path);
+        }
+    }
+
     if path.exists() {
         if let Ok(content) = std::fs::read_to_string(&path) {
             if let Ok(settings) = serde_json::from_str(&content) {

@@ -1,9 +1,9 @@
 // Prevents additional console window on Windows in release
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use thestandard_ingest::commands;
-use thestandard_ingest::settings::load_settings;
-use thestandard_ingest::state::AppState;
+use mvvp_ingest::commands;
+use mvvp_ingest::settings::load_settings;
+use mvvp_ingest::state::AppState;
 
 fn main() {
     let settings = load_settings();

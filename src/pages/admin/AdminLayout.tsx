@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { APP_DISPLAY_NAME } from "@/lib/config";
 import { LayoutDashboard, Film, ArrowLeft } from "lucide-react";
 
 const navItems = [
@@ -14,7 +15,7 @@ export default function AdminLayout() {
       {/* Sidebar */}
       <aside className="w-56 shrink-0 border-r border-zinc-800/60 bg-zinc-950 flex flex-col">
         <div className="h-12 px-4 flex items-center gap-2 border-b border-zinc-800/60">
-          <h1 className="text-sm font-bold tracking-wider text-zinc-200">THE STANDARD</h1>
+          <h1 className="text-sm font-bold tracking-wider text-zinc-200">{APP_DISPLAY_NAME}</h1>
           <span className="text-[10px] px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-medium">Admin</span>
         </div>
 

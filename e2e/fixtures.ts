@@ -218,7 +218,7 @@ export async function setupAdmin(page: Page) {
   await setupCdnMock(page);
   await setupApiMock(page);
   await page.addInitScript(() => {
-    sessionStorage.setItem("thestandard_admin_token", "test-admin-token");
+    sessionStorage.setItem("mvvp_admin_token", "test-admin-token");
   });
 }
 

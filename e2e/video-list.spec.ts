@@ -43,8 +43,8 @@ test.describe("動画一覧ページ @desktop", () => {
 
   // ─── ヘッダー ─────────────────────────────────────
 
-  test("ヘッダーにTHE STANDARDロゴがある", async ({ page }) => {
-    await expect(page.locator("header").getByText("THE STANDARD")).toBeVisible();
+  test("ヘッダーにMVVPロゴがある", async ({ page }) => {
+    await expect(page.locator("header").getByText("MVVP")).toBeVisible();
   });
 
   test("ヘッダーにログインボタンが表示される（デモモード）", async ({ page }) => {

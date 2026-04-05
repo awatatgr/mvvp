@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Film, Clock, FolderOpen, Plus, HardDrive, Monitor, Upload, Cpu, Copy, CheckCircle } from "lucide-react";
 import { fetchAdminStats, type AdminStats } from "@/lib/api";
+import { ADMIN_TOKEN_KEY } from "@/lib/config";
 import { VIDEO_CATEGORIES, type VideoCategoryKey } from "@/data/videos";
 
 function formatDuration(seconds: number): string {
@@ -17,7 +18,7 @@ function IngestAppConnectButton() {
   const handleCopy = () => {
     const config = {
       api_endpoint: window.location.origin,
-      admin_token: sessionStorage.getItem("thestandard_admin_token") || "",
+      admin_token: sessionStorage.getItem(ADMIN_TOKEN_KEY) || "",
       bunny_cdn_hostname: import.meta.env.VITE_BUNNY_CDN_HOSTNAME || "",
     };
     navigator.clipboard.writeText(JSON.stringify(config, null, 2)).then(() => {

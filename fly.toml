@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for thestandard on 2026-03-16T13:45:52+09:00
+# fly.toml app configuration file generated for mvvp on 2026-03-16T13:45:52+09:00
 #
 # See https://fly.io/docs/reference/configuration/ for information about how to use this file.
 #
 
-app = 'thestandard'
+app = 'mvvp'
 primary_region = 'nrt'
 
 [build]

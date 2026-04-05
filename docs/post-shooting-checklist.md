@@ -1,4 +1,4 @@
-# The Standard — 撮影後チェックリスト
+# MVVP — 撮影後チェックリスト
 
 撮影が終わったらこの順番で進める。
 
@@ -33,7 +33,7 @@ cp -r ~/footage/2026-03-16 /path/to/backup/2026-03-16
 
 ### Step 4: DaVinci Resolve 処理
 - [ ] DaVinci Resolve を起動
-- [ ] 新規プロジェクト作成:「TheStandard_2026-03-16_Yoga」
+- [ ] 新規プロジェクト作成:「MVVP_2026-03-16_Yoga」
 - [ ] メディアプールに A-cam / B-cam フォルダをインポート
 
 #### 同期
@@ -106,12 +106,12 @@ cp -r ~/footage/2026-03-16 /path/to/backup/2026-03-16
 
 ### Step 7: デプロイ
 ```bash
-cd /path/to/thestandard
+cd /path/to/mvvp
 npm run deploy
 ```
 
 ### Step 8: レビュー
-- [ ] https://thestandard.coach/ にアクセス
+- [ ] https://mvvp.sh/ にアクセス
 - [ ] 全種目の動画が再生できることを確認
 - [ ] マルチビュー（4画面同期）の動作確認
 - [ ] 同期ステータスが緑（SYNCED）になっていること

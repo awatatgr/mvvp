@@ -1,21 +1,23 @@
+import { ADMIN_TOKEN_KEY } from "./config";
+
 const API_BASE = "/api";
 
 // --- Auth helpers ---
 
 function getAdminToken(): string | null {
-  return sessionStorage.getItem("thestandard_admin_token");
+  return sessionStorage.getItem(ADMIN_TOKEN_KEY);
 }
 
 export function setAdminToken(token: string): void {
-  sessionStorage.setItem("thestandard_admin_token", token);
+  sessionStorage.setItem(ADMIN_TOKEN_KEY, token);
 }
 
 export function clearAdminToken(): void {
-  sessionStorage.removeItem("thestandard_admin_token");
+  sessionStorage.removeItem(ADMIN_TOKEN_KEY);
 }
 
 export function hasAdminToken(): boolean {
-  return !!sessionStorage.getItem("thestandard_admin_token");
+  return !!sessionStorage.getItem(ADMIN_TOKEN_KEY);
 }
 
 // --- API Response Types ---

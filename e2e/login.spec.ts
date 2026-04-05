@@ -13,7 +13,7 @@ test.describe("ログインページ", () => {
     await page.goto("/login");
 
     // タイトル
-    await expect(page.getByText("THE STANDARD")).toBeVisible();
+    await expect(page.getByText("MVVP")).toBeVisible();
     await expect(page.getByText("メールアドレスでログイン")).toBeVisible();
 
     // メールフォーム

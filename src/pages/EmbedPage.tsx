@@ -4,6 +4,7 @@ import { VideoPlayer, type VideoPlayerHandle } from "@/components/videos/VideoPl
 import { MultiViewPlayer, type MultiViewPlayerHandle, type MultiViewLayout } from "@/components/videos/MultiViewPlayer";
 import { ExerciseOverlay } from "@/components/videos/ExerciseOverlay";
 import { videos, getAngleSrc, getAngleThumbnailUrl } from "@/data/videos";
+import { MESSAGE_PREFIX } from "@/lib/config";
 import { Monitor, Columns, LayoutGrid, Subtitles, List, ChevronDown } from "lucide-react";
 
 function formatTime(seconds: number): string {
@@ -42,20 +43,20 @@ export default function EmbedPage() {
   const postMsg = useCallback(
     (type: string, data?: Record<string, unknown>) => {
       if (window.parent !== window) {
-        window.parent.postMessage({ source: "thestandard", type, ...data }, "*");
+        window.parent.postMessage({ source: MESSAGE_PREFIX, type, ...data }, "*");
       }
     },
     [],
   );
 
   useEffect(() => {
-    postMsg("thestandard:ready", { videoId });
+    postMsg(`${MESSAGE_PREFIX}:ready`, { videoId });
   }, [videoId, postMsg]);
 
   // Listen for commands from parent (minimal mode)
   useEffect(() => {
     const handler = (e: MessageEvent) => {
-      if (e.data?.source !== "thestandard-host") return;
+      if (e.data?.source !== `${MESSAGE_PREFIX}-host`) return;
       const { command, value } = e.data;
       if (command === "seek" && typeof value === "number") {
         if (viewMode === "single") playerRef.current?.seekTo(value);
@@ -73,7 +74,7 @@ export default function EmbedPage() {
   const handleTimeUpdate = useCallback(
     (time: number, duration?: number) => {
       setCurrentTime(time);
-      postMsg("thestandard:timeupdate", { currentTime: time, duration: duration || 0 });
+      postMsg(`${MESSAGE_PREFIX}:timeupdate`, { currentTime: time, duration: duration || 0 });
     },
     [postMsg],
   );

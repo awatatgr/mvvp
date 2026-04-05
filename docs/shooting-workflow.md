@@ -1,6 +1,6 @@
-# The Standard — 撮影ワークフロー
+# MVVP — 撮影ワークフロー
 
-The Standardのトレーニング/実技撮影の完全ガイド。
+MVVPのトレーニング/実技撮影の完全ガイド。
 
 ---
 
@@ -200,7 +200,7 @@ npm run deploy
 ```
 
 ### Step 7: レビュー & 共有
-- デプロイ完了後、URL（`https://thestandard.coach/`）を確認
+- デプロイ完了後、URL（`https://mvvp.sh/`）を確認
 - 各動画の再生テスト（シングルビュー & マルチビュー）
 - モバイルでの表示確認
 - 関係者にURLを共有

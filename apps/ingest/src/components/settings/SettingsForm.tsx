@@ -130,7 +130,7 @@ export function SettingsForm({
             label="API Endpoint"
             value={settings.api_endpoint}
             onChange={(v) => update("api_endpoint", v)}
-            placeholder="https://thestandard.pages.dev"
+            placeholder="https://mvvp.pages.dev"
           />
           <Field
             label="Admin Token"

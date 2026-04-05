@@ -1,4 +1,4 @@
-# The Standard — ヨガ・ストレッチ撮影テンプレート
+# MVVP — ヨガ・ストレッチ撮影テンプレート
 
 日付: 2026-03-16
 参考: https://youtu.be/Qfb8iAD0c7E

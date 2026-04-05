@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================
-# The Standard — ffmpeg CLI 動画処理（DaVinci不要版）
+# MVVP — ffmpeg CLI 動画処理（DaVinci不要版）
 # ============================================================
 #
 # Usage:
@@ -57,7 +57,7 @@ done
 
 # --- Main ---
 main() {
-    header "The Standard — ffmpeg 動画処理"
+    header "MVVP — ffmpeg 動画処理"
     log "フッテージ: $FOOTAGE_DIR"
 
     # Validate
@@ -198,8 +198,8 @@ detect_sync_offsets() {
         log "  同期検出: $a_name ↔ $b_name"
 
         # Extract first 30 seconds of audio for comparison
-        local tmp_a="/tmp/thestandard_sync_a_$i.wav"
-        local tmp_b="/tmp/thestandard_sync_b_$i.wav"
+        local tmp_a="/tmp/mvvp_sync_a_$i.wav"
+        local tmp_b="/tmp/mvvp_sync_b_$i.wav"
 
         ffmpeg -hide_banner -loglevel error -i "$a" -t 30 -vn -ac 1 -ar 16000 -y "$tmp_a" 2>/dev/null
         ffmpeg -hide_banner -loglevel error -i "$b" -t 30 -vn -ac 1 -ar 16000 -y "$tmp_b" 2>/dev/null

@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================
-# The Standard — Auto Ingest Script
+# MVVP — Auto Ingest Script
 # SSD接続 → カメラ自動判別 → フォルダ整理 → バックアップ
 # ============================================================
 #
@@ -148,7 +148,7 @@ copy_with_progress() {
 
 # --- Main ---
 main() {
-    header "The Standard — Auto Ingest"
+    header "MVVP — Auto Ingest"
     log "日付: $TODAY"
     log "出力先: $DEST_DIR"
     echo ""

@@ -5,10 +5,10 @@ export default function OpenSourcePage() {
       <header className="border-b border-zinc-800/60">
         <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <h1 className="text-sm font-bold tracking-wider">THE STANDARD</h1>
+            <h1 className="text-sm font-bold tracking-wider">MVVP</h1>
             <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-medium">OSS</span>
           </div>
-          <a href="https://github.com/awatatgr/thestandard"
+          <a href="https://github.com/awatatgr/mvvp"
              target="_blank" rel="noopener noreferrer"
              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 text-zinc-300 text-sm hover:bg-zinc-700 transition-colors">
             GitHub
@@ -24,12 +24,12 @@ export default function OpenSourcePage() {
           <span className="text-primary">あなたのサービスに。</span>
         </h2>
         <p className="text-lg text-zinc-400 max-w-2xl mx-auto mb-8">
-          THE STANDARD はオープンソースの動画ホスティングプラットフォーム。
+          MVVP はオープンソースの動画ホスティングプラットフォーム。
           マルチアングル同期再生、管理ダッシュボード、Embed、決済連携を
           1つのパッケージで提供します。
         </p>
         <div className="flex items-center justify-center gap-3">
-          <a href="https://github.com/awatatgr/thestandard"
+          <a href="https://github.com/awatatgr/mvvp"
              target="_blank" rel="noopener noreferrer"
              className="px-6 py-3 rounded-lg bg-primary text-white font-medium hover:bg-primary/90 transition-colors">
             GitHub で見る
@@ -51,7 +51,7 @@ export default function OpenSourcePage() {
             { title: "管理ダッシュボード", desc: "動画CRUD、サムネイル、ステータス管理（draft/published/archived）、検索・フィルター。" },
             { title: "チャプターナビ", desc: "エクササイズ単位のチャプター。クリックジャンプ、進捗ドット、サイドバータブ。" },
             { title: "認証 & 決済", desc: "Supabase Auth統合。Stripe決済はオプション — 環境変数でON/OFF。社内利用なら無料公開も可。" },
-            { title: "セルフホスト", desc: "Cloudflare Pages + Supabase で完結。docker-composeでローカル開発。AGPL-3.0ライセンス。" },
+            { title: "セルフホスト", desc: "Cloudflare Pages + Supabase で完結。docker-composeでローカル開発。MITライセンス。" },
           ].map((f) => (
             <div key={f.title} className="bg-zinc-900/80 border border-zinc-800/60 rounded-xl p-5">
               <h4 className="text-sm font-semibold text-zinc-100 mb-2">{f.title}</h4>
@@ -89,7 +89,7 @@ export default function OpenSourcePage() {
         <h3 className="text-2xl font-bold text-center mb-8">3ステップで始める</h3>
         <div className="space-y-6">
           {[
-            { step: "1", title: "クローン", code: "git clone https://github.com/awatatgr/thestandard\ncd thestandard && npm install" },
+            { step: "1", title: "クローン", code: "git clone https://github.com/awatatgr/mvvp\ncd mvvp && npm install" },
             { step: "2", title: "設定", code: "cp .env.example .env\n# Supabase URL, Bunny CDN hostname を設定" },
             { step: "3", title: "起動", code: "npm run dev\n# → http://localhost:8080" },
           ].map((s) => (
@@ -113,7 +113,7 @@ export default function OpenSourcePage() {
         <div className="max-w-4xl mx-auto px-4 py-16">
           <h3 className="text-2xl font-bold text-center mb-3">必要な外部サービス</h3>
           <p className="text-sm text-zinc-500 text-center mb-10 max-w-2xl mx-auto">
-            THE STANDARD はプレイヤー・管理画面・APIを提供しますが、動画のホスティングと配信には別途外部サービスが必要です。
+            MVVP はプレイヤー・管理画面・APIを提供しますが、動画のホスティングと配信には別途外部サービスが必要です。
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[
@@ -179,8 +179,8 @@ export default function OpenSourcePage() {
       {/* Footer */}
       <footer className="border-t border-zinc-800/60 py-8">
         <div className="max-w-5xl mx-auto px-4 flex items-center justify-between text-xs text-zinc-600">
-          <span>THE STANDARD — AGPL-3.0 License</span>
-          <a href="https://github.com/awatatgr/thestandard"
+          <span>MVVP — MIT License</span>
+          <a href="https://github.com/awatatgr/mvvp"
              target="_blank" rel="noopener noreferrer"
              className="hover:text-zinc-400 transition-colors">
             GitHub

@@ -1,12 +1,12 @@
 const ALLOWED_ORIGINS = [
-  "https://thestandard.coach",
-  "https://thestandard.pages.dev",
+  "https://mvvp.sh",
+  "https://mvvp.pages.dev",
 ];
 
 function getCorsHeaders(request: Request): Record<string, string> {
   const origin = request.headers.get("Origin") || "";
-  // Allow matching origins, or any *.thestandard.pages.dev preview deploy
-  const allowed = ALLOWED_ORIGINS.includes(origin) || origin.endsWith(".thestandard.pages.dev");
+  // Allow matching origins, or any *.mvvp.pages.dev preview deploy
+  const allowed = ALLOWED_ORIGINS.includes(origin) || origin.endsWith(".mvvp.pages.dev");
   return {
     "Access-Control-Allow-Origin": allowed ? origin : ALLOWED_ORIGINS[0],
     "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, PATCH, OPTIONS",

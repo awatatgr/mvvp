@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { APP_DISPLAY_NAME } from "@/lib/config";
 import { LogOut, Settings, User } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 
@@ -21,7 +22,7 @@ export function Header() {
       <div className="container flex h-14 items-center justify-between">
         <Link to="/" className="flex items-center gap-2">
           <span className="text-lg font-bold tracking-[0.2em] text-foreground">
-            THE STANDARD
+            {APP_DISPLAY_NAME}
           </span>
         </Link>
 

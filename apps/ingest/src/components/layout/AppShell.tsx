@@ -19,7 +19,7 @@ export function AppShell({ currentPage, onNavigate, children }: AppShellProps) {
     <div className="flex h-screen">
       <aside className="w-56 border-r border-border bg-card flex flex-col">
         <div className="p-4 border-b border-border">
-          <h1 className="font-bold text-sm tracking-wide">THE STANDARD</h1>
+          <h1 className="font-bold text-sm tracking-wide">MVVP</h1>
           <span className="text-xs text-muted-foreground">Ingest</span>
         </div>
         <nav className="flex-1 p-2 space-y-1">

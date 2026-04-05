@@ -1,5 +1,5 @@
--- THE STANDARD — Initial Schema
--- Profiles, Videos, Angles, Chapters, Subscriptions
+-- MVVP — Initial Schema
+-- Profiles, Videos, Angles, Chapters
 
 -- =============================================================
 -- Profiles (extends Supabase auth.users)
@@ -155,46 +155,12 @@ create policy "Admins manage chapters"
   );
 
 -- =============================================================
--- Subscriptions (optional — used when Stripe is enabled)
--- =============================================================
-create table public.subscriptions (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references public.profiles(id) on delete cascade,
-  stripe_customer_id text,
-  stripe_subscription_id text unique,
-  status text not null default 'inactive',  -- 'active' | 'canceled' | 'past_due' | 'inactive'
-  plan text not null default 'monthly',     -- 'monthly' | 'yearly'
-  current_period_end timestamptz,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-
-alter table public.subscriptions enable row level security;
-
--- Users can read their own subscription
-create policy "Users read own subscription"
-  on public.subscriptions for select
-  using (auth.uid() = user_id);
-
--- Admins can read all subscriptions
-create policy "Admins read all subscriptions"
-  on public.subscriptions for select
-  using (
-    exists (select 1 from public.profiles where id = auth.uid() and role = 'admin')
-  );
-
--- Service role manages subscriptions (via webhook)
--- No insert/update policy for regular users — only service_role can write
-
--- =============================================================
 -- Indexes
 -- =============================================================
 create index idx_videos_status on public.videos(status);
 create index idx_videos_category on public.videos(category);
 create index idx_video_angles_video_id on public.video_angles(video_id);
 create index idx_video_chapters_video_id on public.video_chapters(video_id);
-create index idx_subscriptions_user_id on public.subscriptions(user_id);
-create index idx_subscriptions_stripe_sub_id on public.subscriptions(stripe_subscription_id);
 
 -- =============================================================
 -- Updated_at trigger
@@ -211,6 +177,3 @@ create trigger videos_updated_at
   before update on public.videos
   for each row execute function public.update_updated_at();
 
-create trigger subscriptions_updated_at
-  before update on public.subscriptions
-  for each row execute function public.update_updated_at();
