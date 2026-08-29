@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState, useCallback, forwardRef, useImperativeHandle } from "react";
-import Hls from "hls.js";
+import type Hls from "hls.js";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import {
@@ -84,41 +84,59 @@ export const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
       setLoadError(null);
       let retryCount = 0;
 
-      if (isHls && Hls.isSupported()) {
-        const hls = new Hls({ maxBufferLength: 30, maxMaxBufferLength: 60, enableWorker: false });
-        hls.loadSource(src);
-        hls.attachMedia(video);
-        hls.on(Hls.Events.MANIFEST_PARSED, () => {
-          setLoadError(null);
-          onReady?.();
-        });
-        hls.on(Hls.Events.ERROR, (_event, data) => {
-          if (data.fatal) {
-            if (data.type === Hls.ErrorTypes.NETWORK_ERROR && retryCount++ <= 2) {
-              hls.startLoad();
-            } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR && retryCount++ <= 2) {
-              hls.recoverMediaError();
-            } else {
-              setLoadError("動画の読み込みに失敗しました");
-            }
+      const attachNative = () => {
+        video.src = src;
+        const onMeta = () => onReady?.();
+        const onError = () => setLoadError("動画の読み込みに失敗しました");
+        video.addEventListener("loadedmetadata", onMeta);
+        video.addEventListener("error", onError);
+        return () => { video.removeEventListener("loadedmetadata", onMeta); video.removeEventListener("error", onError); };
+      };
+
+      if (isHls) {
+        // hls.js (~500KB min) は HLS 再生時にだけ動的ロードする。
+        // 静的 import だと全ページ(embed 含む)の初期バンドルに同梱されてしまう。
+        let cancelled = false;
+        let cleanup: (() => void) | undefined;
+        import("hls.js").then(({ default: HlsMod }) => {
+          if (cancelled) return;
+          if (HlsMod.isSupported()) {
+            const hls = new HlsMod({ maxBufferLength: 30, maxMaxBufferLength: 60, enableWorker: false });
+            hls.loadSource(src);
+            hls.attachMedia(video);
+            hls.on(HlsMod.Events.MANIFEST_PARSED, () => {
+              setLoadError(null);
+              onReady?.();
+            });
+            hls.on(HlsMod.Events.ERROR, (_event, data) => {
+              if (data.fatal) {
+                if (data.type === HlsMod.ErrorTypes.NETWORK_ERROR && retryCount++ <= 2) {
+                  hls.startLoad();
+                } else if (data.type === HlsMod.ErrorTypes.MEDIA_ERROR && retryCount++ <= 2) {
+                  hls.recoverMediaError();
+                } else {
+                  setLoadError("動画の読み込みに失敗しました");
+                }
+              }
+            });
+            hlsRef.current = hls;
+            cleanup = () => { hls.destroy(); hlsRef.current = null; };
+          } else {
+            // MSE 非対応(iOS Safari 等)はネイティブ HLS 再生にフォールバック
+            cleanup = attachNative();
+          }
+        }).catch(() => {
+          // hls.js チャンクの取得失敗(オフライン等)。ネイティブ HLS 対応環境なら再生は生きる
+          if (cancelled) return;
+          if (video.canPlayType("application/vnd.apple.mpegurl")) {
+            cleanup = attachNative();
+          } else {
+            setLoadError("動画の読み込みに失敗しました");
           }
         });
-        hlsRef.current = hls;
-        return () => { hls.destroy(); hlsRef.current = null; };
-      } else if (isHls && video.canPlayType("application/vnd.apple.mpegurl")) {
-        video.src = src;
-        const onMeta = () => onReady?.();
-        const onError = () => setLoadError("動画の読み込みに失敗しました");
-        video.addEventListener("loadedmetadata", onMeta);
-        video.addEventListener("error", onError);
-        return () => { video.removeEventListener("loadedmetadata", onMeta); video.removeEventListener("error", onError); };
+        return () => { cancelled = true; cleanup?.(); };
       } else {
-        video.src = src;
-        const onMeta = () => onReady?.();
-        const onError = () => setLoadError("動画の読み込みに失敗しました");
-        video.addEventListener("loadedmetadata", onMeta);
-        video.addEventListener("error", onError);
-        return () => { video.removeEventListener("loadedmetadata", onMeta); video.removeEventListener("error", onError); };
+        return attachNative();
       }
     }, [src, isHls, onReady]);
 
